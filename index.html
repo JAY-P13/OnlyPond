@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlyPonds — Solar-Powered Pond Aeration</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep: #0A1628;
+  --navy: #0D2240;
+  --ocean: #0F3460;
+  --teal: #0E6B6B;
+  --water: #1A9B8A;
+  --sky: #38BFA0;
+  --sun: #F5A623;
+  --sun-light: #FFC85C;
+  --foam: #E8F4F2;
+  --white: #F4FAF9;
+  --muted: #6B9EA4;
+  --text: #E2F0EE;
+  --text-dim: rgba(226,240,238,0.6);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lora', serif;
+  background: var(--deep);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED WATER BG ── */
+.water-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 300%;
+  height: 300px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(14,107,107,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: wave-drift 18s ease-in-out infinite;
+}
+
+.wave:nth-child(2) {
+  height: 200px;
+  animation-duration: 12s;
+  animation-delay: -4s;
+  opacity: 0.6;
+}
+
+.wave:nth-child(3) {
+  height: 150px;
+  animation-duration: 22s;
+  animation-delay: -8s;
+  opacity: 0.4;
+}
+
+@keyframes wave-drift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(8%) translateY(-20px); }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: 68px;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56,191,160,0.12);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.logo-text span { color: var(--sky); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--sky); }
+
+.nav-cta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--deep);
+  background: var(--sky);
+  border: none;
+  padding: 10px 22px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  border-radius: 2px;
+}
+
+.nav-cta:hover { background: var(--sun); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 5vw 80px;
+  gap: 4rem;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--sky);
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 800;
+  line-height: 1.0;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .accent { color: var(--sky); }
+.hero-title .sun-accent { color: var(--sun); }
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--text-dim);
+  max-width: 480px;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+  background: var(--sky);
+  border: none;
+  padding: 15px 32px;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: var(--sun); transform: translateY(-1px); }
+
+.btn-ghost {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sky);
+  background: transparent;
+  border: 1px solid rgba(56,191,160,0.4);
+  padding: 15px 32px;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.btn-ghost:hover { border-color: var(--sky); background: rgba(56,191,160,0.08); }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(56,191,160,0.15);
+}
+
+.stat-item {}
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--sky);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* Hero visual */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-svg-wrap {
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+/* Ripple rings */
+.ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(56,191,160,0.25);
+  left: 50%; top: 85%;
+  transform: translate(-50%, -50%);
+  animation: ripple 3s ease-out infinite;
+}
+
+.ripple-ring:nth-child(1) { width: 120px; height: 40px; animation-delay: 0s; }
+.ripple-ring:nth-child(2) { width: 200px; height: 65px; animation-delay: 0.8s; }
+.ripple-ring:nth-child(3) { width: 300px; height: 95px; animation-delay: 1.6s; }
+
+@keyframes ripple {
+  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.85); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ── SECTION SHARED ── */
+section { position: relative; z-index: 1; }
+
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--sky);
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+/* ── PROBLEM STRIP ── */
+.problem-strip {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+  padding: 6rem 5vw;
+  border-top: 1px solid rgba(56,191,160,0.1);
+  border-bottom: 1px solid rgba(56,191,160,0.1);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.problem-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.problem-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(10,22,40,0.5);
+  border: 1px solid rgba(56,191,160,0.12);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.problem-card:hover { border-color: rgba(56,191,160,0.35); }
+
+.problem-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: rgba(245,166,35,0.1);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.problem-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.problem-card p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ── PRODUCT SECTION ── */
+.product-section {
+  padding: 7rem 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.component-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.component-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(56,191,160,0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.component-item:first-child { border-top: 1px solid rgba(56,191,160,0.1); }
+
+.component-item:hover .comp-num { color: var(--sky); }
+.component-item:hover { padding-left: 4px; }
+
+.comp-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 28px;
+  padding-top: 3px;
+  transition: color 0.2s;
+}
+
+.comp-content h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.comp-content p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ── BENEFITS ── */
+.benefits-section {
+  background: var(--navy);
+  padding: 7rem 5vw;
+  border-top: 1px solid rgba(56,191,160,0.1);
+}
+
+.benefits-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefits-header {
+  max-width: 560px;
+  margin-bottom: 4rem;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: rgba(56,191,160,0.08);
+  border: 1px solid rgba(56,191,160,0.08);
+}
+
+.benefit-cell {
+  background: var(--navy);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+.benefit-cell:hover { background: rgba(56,191,160,0.06); }
+
+.benefit-icon {
+  margin-bottom: 1.25rem;
+}
+
+.benefit-cell h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.benefit-cell p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+.benefit-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: rgba(56,191,160,0.35);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+/* ── TARGET MARKET ── */
+.market-section {
+  padding: 7rem 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.market-card {
+  border: 1px solid rgba(56,191,160,0.15);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.market-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--sky);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.market-card:hover { border-color: rgba(56,191,160,0.4); transform: translateY(-4px); }
+.market-card:hover::before { transform: scaleX(1); }
+
+.market-icon { margin-bottom: 1.25rem; }
+
+.market-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.market-card p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+/* ── PHILOSOPHY ── */
+.philosophy-section {
+  background: linear-gradient(180deg, var(--deep) 0%, var(--ocean) 50%, var(--deep) 100%);
+  padding: 8rem 5vw;
+  border-top: 1px solid rgba(56,191,160,0.1);
+  border-bottom: 1px solid rgba(56,191,160,0.1);
+  text-align: center;
+}
+
+.philosophy-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.philosophy-quote {
+  font-family: 'Lora', serif;
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.6;
+  margin: 2rem 0;
+}
+
+.philosophy-quote .highlight {
+  color: var(--sky);
+  font-style: normal;
+}
+
+.cradle-badges {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 1px solid rgba(56,191,160,0.3);
+  border-radius: 2px;
+  color: var(--sky);
+}
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  padding: 7rem 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+
+.steps-row::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56,191,160,0.3), rgba(245,166,35,0.3), transparent);
+}
+
+.step {
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+.step-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(56,191,160,0.3);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--deep);
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.step:hover .step-icon-wrap {
+  border-color: var(--sky);
+  background: rgba(56,191,160,0.08);
+}
+
+.step h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--sky);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+/* ── CONTACT ── */
+.contact-section {
+  background: var(--navy);
+  padding: 7rem 5vw;
+  border-top: 1px solid rgba(56,191,160,0.1);
+}
+
+.contact-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info { }
+
+.contact-info p {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-row-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(56,191,160,0.08);
+  border: 1px solid rgba(56,191,160,0.15);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-row-text span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.contact-row-text a,
+.contact-row-text p {
+  font-size: 14px;
+  color: var(--white);
+  text-decoration: none;
+  margin: 0;
+}
+
+.contact-row-text a:hover { color: var(--sky); }
+
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(10,22,40,0.6);
+  border: 1px solid rgba(56,191,160,0.2);
+  color: var(--white);
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  padding: 12px 16px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(226,240,238,0.3); }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--sky); }
+
+.form-group select option { background: var(--navy); }
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-submit {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+  background: var(--sky);
+  border: none;
+  padding: 14px 32px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover { background: var(--sun); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(56,191,160,0.1);
+  padding: 3rem 5vw 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-nav a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-nav a:hover { color: var(--sky); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(56,191,160,0.08);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: rgba(226,240,238,0.35);
+}
+
+.footer-tag { color: var(--sky); opacity: 0.6; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bubble animation on hero */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(56,191,160,0.12);
+  border: 1px solid rgba(56,191,160,0.2);
+  animation: bubble-rise linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="water-bg">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="#38BFA0" stroke-width="1.2" opacity="0.4"/>
+      <ellipse cx="18" cy="24" rx="12" ry="4" fill="none" stroke="#38BFA0" stroke-width="1.2" opacity="0.6"/>
+      <ellipse cx="18" cy="24" rx="8" ry="2.5" fill="none" stroke="#38BFA0" stroke-width="0.8" opacity="0.4"/>
+      <!-- Sun rays -->
+      <circle cx="18" cy="11" r="4" fill="#F5A623" opacity="0.9"/>
+      <line x1="18" y1="5" x2="18" y2="3" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <line x1="23" y1="7" x2="24.5" y2="5.5" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <line x1="13" y1="7" x2="11.5" y2="5.5" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <!-- Float body -->
+      <rect x="11" y="19" width="14" height="5" rx="2.5" fill="#0E6B6B" opacity="0.8"/>
+      <rect x="15" y="14" width="6" height="6" rx="1" fill="#1A9B8A" opacity="0.7"/>
+    </svg>
+    <span class="logo-text">Only<span>Ponds</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#product">Product</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#market">Who It's For</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow reveal">For Tilapia Farmers · Solar Aeration</p>
+    <h1 class="hero-title reveal">
+      Healthy<br>
+      <span class="accent">Tilapia.</span><br>
+      Zero Cost.
+    </h1>
+    <p class="hero-desc reveal">
+      OnlyPonds delivers 100% solar-powered floating pond aerators that maintain <strong style="color:var(--sky);">≥ 5 mg/L dissolved oxygen</strong> — the critical threshold for thriving tilapia. Built for small-scale Filipino fish farmers, cooperatives, and off-grid operators.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="#product" class="btn-primary">Explore the System</a>
+      <a href="#contact" class="btn-ghost">Request a Quote</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item">
+        <div class="stat-number">5 mg/L</div>
+        <div class="stat-label">Target DO for Tilapia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Solar Powered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">₱0</div>
+        <div class="stat-label">Fuel Cost</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">UV+</div>
+        <div class="stat-label">Resistant Frame</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO VISUAL -->
+  <div class="hero-visual">
+    <div class="ripple-ring"></div>
+    <div class="ripple-ring"></div>
+    <div class="ripple-ring"></div>
+    <div class="hero-svg-wrap">
+      <svg viewBox="0 0 500 560" width="500" height="560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pondGrad" cx="50%" cy="60%" r="55%">
+            <stop offset="0%" stop-color="#1A5C5C"/>
+            <stop offset="100%" stop-color="#0A2030"/>
+          </radialGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFC85C" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#F5A623" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="pondClip">
+            <ellipse cx="250" cy="420" rx="220" ry="100"/>
+          </clipPath>
+        </defs>
+
+        <!-- SKY background -->
+        <rect width="500" height="560" fill="#071622"/>
+
+        <!-- Distant hills / embankment -->
+        <path d="M0 370 Q80 330 160 345 Q220 330 280 340 Q360 325 500 345 L500 560 L0 560 Z" fill="#0A2030" opacity="0.9"/>
+        <path d="M0 380 Q100 355 200 365 Q300 350 400 360 Q450 355 500 362 L500 560 L0 560 Z" fill="#0C2535" opacity="0.8"/>
+
+        <!-- Grassy bank top edge -->
+        <path d="M0 375 Q60 360 120 368 Q180 355 250 362 Q320 350 400 358 Q450 354 500 360" stroke="#1A4A2A" stroke-width="3" fill="none" opacity="0.7"/>
+        <!-- Reeds / grass on bank -->
+        <g opacity="0.7">
+          <line x1="30" y1="375" x2="28" y2="340" stroke="#2A6A3A" stroke-width="2" stroke-linecap="round"/>
+          <line x1="38" y1="372" x2="40" y2="335" stroke="#2A6A3A" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="28" cy="337" rx="4" ry="8" fill="#3A7A4A" opacity="0.7"/>
+          <line x1="470" y1="362" x2="468" y2="328" stroke="#2A6A3A" stroke-width="2" stroke-linecap="round"/>
+          <line x1="478" y1="360" x2="480" y2="324" stroke="#2A6A3A" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="480" cy="322" rx="4" ry="9" fill="#3A7A4A" opacity="0.7"/>
+          <line x1="455" y1="358" x2="458" y2="330" stroke="#2A6A3A" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="60" y1="368" x2="62" y2="338" stroke="#2A6A3A" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- POND water body -->
+        <ellipse cx="250" cy="430" rx="225" ry="105" fill="url(#pondGrad)"/>
+        <!-- Pond subtle shimmer layers -->
+        <ellipse cx="250" cy="430" rx="225" ry="105" fill="none" stroke="#38BFA0" stroke-width="0.6" opacity="0.12"/>
+        <ellipse cx="250" cy="430" rx="200" ry="88" fill="none" stroke="#38BFA0" stroke-width="0.4" opacity="0.08"/>
+
+        <!-- Sun reflection on water -->
+        <ellipse cx="375" cy="415" rx="30" ry="10" fill="#F5A623" opacity="0.12"/>
+        <ellipse cx="375" cy="415" rx="18" ry="5" fill="#FFC85C" opacity="0.15"/>
+
+        <!-- UNDERWATER ZONE (below water surface ~410) -->
+
+        <!-- Pond bottom algae / substrate -->
+        <ellipse cx="250" cy="510" rx="190" ry="30" fill="#0A3020" opacity="0.6"/>
+        <path d="M100 505 Q130 495 160 505 Q190 496 220 505 Q250 495 280 506 Q310 496 340 504 Q370 494 400 503" stroke="#1A4A2A" stroke-width="2" fill="none" opacity="0.5"/>
+
+        <!-- Underwater plants / seagrass -->
+        <g opacity="0.55">
+          <path d="M105 505 Q100 490 108 475 Q112 490 105 505" fill="#1A6A3A"/>
+          <path d="M115 505 Q118 488 112 470 Q108 486 115 505" fill="#1A5A30"/>
+          <path d="M380 502 Q376 486 384 470 Q388 484 380 502" fill="#1A6A3A"/>
+          <path d="M390 503 Q394 487 388 470 Q384 485 390 503" fill="#1A5A30"/>
+          <path d="M160 508 Q156 494 163 480 Q166 493 160 508" fill="#1A6A3A"/>
+          <path d="M340 505 Q345 490 338 476 Q334 490 340 505" fill="#1A6A3A"/>
+        </g>
+
+        <!-- Rising oxygen bubbles from diffuser -->
+        <g opacity="0.5">
+          <circle cx="195" cy="498" r="3" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="215" cy="482" r="2.5" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="230" cy="465" r="4" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="245" cy="490" r="2" fill="none" stroke="#38BFA0" stroke-width="0.7"/>
+          <circle cx="255" cy="472" r="3.5" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="270" cy="455" r="3" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="285" cy="480" r="2" fill="none" stroke="#38BFA0" stroke-width="0.7"/>
+          <circle cx="300" cy="462" r="4" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="210" cy="450" r="5" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="268" cy="440" r="3" fill="none" stroke="#38BFA0" stroke-width="0.7"/>
+          <circle cx="248" cy="430" r="4.5" fill="none" stroke="#38BFA0" stroke-width="0.8"/>
+        </g>
+
+        <!-- TILAPIA FISH — natural body shapes -->
+        <!-- Tilapia 1 — large, facing right -->
+        <g transform="translate(155,468) rotate(-8)">
+          <ellipse cx="0" cy="0" rx="28" ry="11" fill="#3A7A6A" opacity="0.85"/>
+          <ellipse cx="4" cy="0" rx="24" ry="9" fill="#4A9A80" opacity="0.75"/>
+          <!-- body stripes -->
+          <path d="M-10 -8 Q-6 0 -10 8" stroke="#2A6A58" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M0 -9 Q4 0 0 9" stroke="#2A6A58" stroke-width="1" fill="none" opacity="0.4"/>
+          <path d="M10 -7 Q14 0 10 7" stroke="#2A6A58" stroke-width="1" fill="none" opacity="0.35"/>
+          <!-- tail -->
+          <path d="M-26 0 Q-36 -10 -38 0 Q-36 10 -26 0" fill="#2A6A58" opacity="0.7"/>
+          <!-- dorsal fin -->
+          <path d="M-5 -11 Q2 -22 12 -13" stroke="#2A6A58" stroke-width="1.5" fill="rgba(42,106,88,0.4)"/>
+          <!-- pectoral fin -->
+          <path d="M8 3 Q14 12 8 14 Q4 10 8 3" fill="#2A6A58" opacity="0.5"/>
+          <!-- eye -->
+          <circle cx="22" cy="-2" r="3.5" fill="#0A1020"/>
+          <circle cx="23" cy="-2.5" r="1.2" fill="#FFFFFF" opacity="0.6"/>
+          <!-- mouth -->
+          <path d="M26 1 Q28 3 26 4" stroke="#2A5A48" stroke-width="1" fill="none"/>
+        </g>
+
+        <!-- Tilapia 2 — medium, facing left, deeper -->
+        <g transform="translate(310,488) rotate(5) scale(-1,1)">
+          <ellipse cx="0" cy="0" rx="22" ry="9" fill="#3A8A72" opacity="0.8"/>
+          <ellipse cx="3" cy="0" rx="19" ry="7.5" fill="#4A9A80" opacity="0.7"/>
+          <path d="M-8 -7 Q-4 0 -8 7" stroke="#2A7060" stroke-width="1" fill="none" opacity="0.45"/>
+          <path d="M2 -8 Q6 0 2 8" stroke="#2A7060" stroke-width="1" fill="none" opacity="0.38"/>
+          <!-- tail -->
+          <path d="M-20 0 Q-29 -8 -30 0 Q-29 8 -20 0" fill="#2A6858" opacity="0.7"/>
+          <!-- dorsal fin -->
+          <path d="M-4 -9 Q2 -18 10 -11" stroke="#2A6858" stroke-width="1.5" fill="rgba(42,104,88,0.35)"/>
+          <!-- eye -->
+          <circle cx="18" cy="-2" r="3" fill="#0A1020"/>
+          <circle cx="19" cy="-2.5" r="1" fill="#FFFFFF" opacity="0.6"/>
+        </g>
+
+        <!-- Tilapia 3 — small juvenile, near surface -->
+        <g transform="translate(200,422) rotate(-5)">
+          <ellipse cx="0" cy="0" rx="14" ry="6" fill="#5AB88A" opacity="0.75"/>
+          <path d="M-13 0 Q-19 -6 -20 0 Q-19 6 -13 0" fill="#3A9070" opacity="0.7"/>
+          <path d="M-2 -6 Q2 -12 7 -7" stroke="#3A9070" stroke-width="1.2" fill="rgba(58,144,112,0.3)"/>
+          <circle cx="11" cy="-1" r="2.5" fill="#0A1020"/>
+          <circle cx="11.8" cy="-1.5" r="0.8" fill="#FFFFFF" opacity="0.6"/>
+        </g>
+
+        <!-- Tilapia 4 — small, far right near bank -->
+        <g transform="translate(370,475) rotate(10) scale(-1,1)">
+          <ellipse cx="0" cy="0" rx="16" ry="6.5" fill="#3A8070" opacity="0.7"/>
+          <path d="M-15 0 Q-22 -7 -23 0 Q-22 7 -15 0" fill="#2A6A58" opacity="0.65"/>
+          <path d="M-3 -6.5 Q2 -13 8 -8" stroke="#2A6A58" stroke-width="1.2" fill="rgba(42,106,88,0.3)"/>
+          <circle cx="13" cy="-1" r="2.5" fill="#0A1020"/>
+          <circle cx="13.8" cy="-1.5" r="0.8" fill="#FFFFFF" opacity="0.6"/>
+        </g>
+
+        <!-- LILY PADS on water surface -->
+        <!-- Lily pad 1 left -->
+        <g transform="translate(90,408)">
+          <ellipse cx="0" cy="0" rx="22" ry="14" fill="#2A6A30" opacity="0.82"/>
+          <path d="M0 -14 L0 0" stroke="#1A5A22" stroke-width="1" opacity="0.5"/>
+          <ellipse cx="0" cy="0" rx="22" ry="14" fill="none" stroke="#3A8A3A" stroke-width="0.5" opacity="0.4"/>
+          <!-- Lily flower bud -->
+          <circle cx="4" cy="-8" r="5" fill="#F5F0CC" opacity="0.7"/>
+          <path d="M4 -13 Q6 -11 4 -9 Q2 -11 4 -13" fill="#FFFFFF" opacity="0.7"/>
+          <path d="M8 -10 Q7 -8 5 -9 Q6 -11 8 -10" fill="#FFFFFF" opacity="0.6"/>
+          <path d="M0 -10 Q1 -8 3 -9 Q2 -11 0 -10" fill="#FFFFFF" opacity="0.6"/>
+        </g>
+
+        <!-- Lily pad 2 right -->
+        <g transform="translate(390,405)">
+          <ellipse cx="0" cy="0" rx="18" ry="11" fill="#2A6A30" opacity="0.75"/>
+          <path d="M0 -11 L0 0" stroke="#1A5A22" stroke-width="1" opacity="0.5"/>
+          <ellipse cx="0" cy="0" rx="18" ry="11" fill="none" stroke="#3A8A3A" stroke-width="0.5" opacity="0.4"/>
+        </g>
+
+        <!-- Lily pad 3 small -->
+        <g transform="translate(320,400)">
+          <ellipse cx="0" cy="0" rx="12" ry="7" fill="#2A7030" opacity="0.7"/>
+          <path d="M0 -7 L0 0" stroke="#1A5A22" stroke-width="0.8" opacity="0.4"/>
+        </g>
+
+        <!-- Water surface ripples / light glints -->
+        <ellipse cx="140" cy="400" rx="35" ry="8" fill="none" stroke="#38BFA0" stroke-width="0.5" opacity="0.2"/>
+        <ellipse cx="350" cy="395" rx="28" ry="6" fill="none" stroke="#38BFA0" stroke-width="0.5" opacity="0.18"/>
+        <path d="M165 398 Q185 393 205 398" stroke="#8ADECE" stroke-width="0.8" fill="none" opacity="0.2"/>
+        <path d="M280 392 Q300 388 320 393" stroke="#8ADECE" stroke-width="0.8" fill="none" opacity="0.18"/>
+
+        <!-- AERATOR DEVICE floating on pond surface (~y=385) -->
+        <!-- Hose diffuser at bottom -->
+        <path d="M170 420 Q250 412 330 420" stroke="#1A9B8A" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round" stroke-dasharray="5 7"/>
+
+        <!-- Hose up to pump -->
+        <path d="M250 385 Q250 398 250 412" stroke="#38BFA0" stroke-width="2" fill="none" opacity="0.65"/>
+
+        <!-- Float body on water surface -->
+        <ellipse cx="250" cy="392" rx="52" ry="13" fill="#0C2030" opacity="0.9"/>
+        <ellipse cx="250" cy="388" rx="52" ry="13" fill="#0D2240" opacity="0.9"/>
+        <ellipse cx="250" cy="385" rx="50" ry="12" fill="#0D2240"/>
+        <ellipse cx="250" cy="385" rx="50" ry="12" fill="none" stroke="#38BFA0" stroke-width="1" opacity="0.5"/>
+
+        <!-- Frame support posts -->
+        <rect x="228" y="318" width="5" height="68" rx="2" fill="#1A9B8A" opacity="0.85"/>
+        <rect x="267" y="318" width="5" height="68" rx="2" fill="#1A9B8A" opacity="0.85"/>
+        <rect x="225" y="348" width="50" height="4" rx="1.5" fill="#38BFA0" opacity="0.55"/>
+
+        <!-- Air pump box -->
+        <rect x="232" y="330" width="36" height="26" rx="3" fill="#0E4A4A" opacity="0.95"/>
+        <rect x="235" y="333" width="30" height="20" rx="2" fill="#1A6A6A" opacity="0.8"/>
+        <circle cx="250" cy="343" r="3.5" fill="#F5A623" opacity="0.95"/>
+        <circle cx="250" cy="343" r="7" fill="rgba(245,166,35,0.18)"/>
+
+        <!-- PV Panel tilted above -->
+        <rect x="155" y="175" width="190" height="108" rx="4" fill="rgba(10,22,40,0.45)" transform="translate(4,4)"/>
+        <rect x="155" y="175" width="190" height="108" rx="4" fill="#0D2240"/>
+        <g opacity="0.85">
+          <rect x="163" y="183" width="36" height="21" rx="1.5" fill="#0F3460"/>
+          <rect x="204" y="183" width="36" height="21" rx="1.5" fill="#0F3460"/>
+          <rect x="245" y="183" width="36" height="21" rx="1.5" fill="#0F3460"/>
+          <rect x="286" y="183" width="50" height="21" rx="1.5" fill="#0F3460"/>
+          <rect x="163" y="209" width="36" height="21" rx="1.5" fill="#0A2050"/>
+          <rect x="204" y="209" width="36" height="21" rx="1.5" fill="#0A2050"/>
+          <rect x="245" y="209" width="36" height="21" rx="1.5" fill="#0A2050"/>
+          <rect x="286" y="209" width="50" height="21" rx="1.5" fill="#0A2050"/>
+          <rect x="163" y="235" width="173" height="16" rx="1.5" fill="#0F3460"/>
+          <rect x="163" y="256" width="173" height="18" rx="1.5" fill="#0A2050"/>
+        </g>
+        <rect x="155" y="175" width="190" height="108" rx="4" fill="none" stroke="#38BFA0" stroke-width="1.5" opacity="0.55"/>
+        <line x1="199" y1="175" x2="199" y2="283" stroke="rgba(56,191,160,0.15)" stroke-width="0.8"/>
+        <line x1="240" y1="175" x2="240" y2="283" stroke="rgba(56,191,160,0.15)" stroke-width="0.8"/>
+        <line x1="281" y1="175" x2="281" y2="283" stroke="rgba(56,191,160,0.15)" stroke-width="0.8"/>
+        <line x1="155" y1="204" x2="345" y2="204" stroke="rgba(56,191,160,0.12)" stroke-width="0.8"/>
+        <line x1="155" y1="230" x2="345" y2="230" stroke="rgba(56,191,160,0.12)" stroke-width="0.8"/>
+        <line x1="155" y1="255" x2="345" y2="255" stroke="rgba(56,191,160,0.12)" stroke-width="0.8"/>
+
+        <!-- Panel support legs to frame -->
+        <path d="M195 283 L228 320 M250 283 L250 320 M295 283 L272 320" stroke="#1A9B8A" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+        <!-- SUN top right -->
+        <circle cx="420" cy="72" r="35" fill="#F5A623" opacity="0.82"/>
+        <circle cx="420" cy="72" r="52" fill="url(#sunGlow)"/>
+        <line x1="420" y1="24" x2="420" y2="13" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <line x1="455" y1="37" x2="462" y2="29" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <line x1="468" y1="72" x2="479" y2="72" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <line x1="455" y1="107" x2="462" y2="115" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <line x1="385" y1="37" x2="378" y2="29" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <line x1="372" y1="72" x2="361" y2="72" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+
+        <!-- Energy arrow panel → pump -->
+        <path d="M250 283 L250 322" stroke="#F5A623" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.65"/>
+        <polygon points="250,324 246,317 254,317" fill="#F5A623" opacity="0.65"/>
+
+        <!-- DO Badge -->
+        <rect x="22" y="395" width="85" height="42" rx="4" fill="rgba(10,22,40,0.85)" stroke="#38BFA0" stroke-width="1" opacity="0.9"/>
+        <text x="64" y="411" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#38BFA0" letter-spacing="1" opacity="0.8">DO TARGET</text>
+        <text x="64" y="428" text-anchor="middle" font-family="'Syne', sans-serif" font-size="15" font-weight="700" fill="#38BFA0">5 mg/L</text>
+
+        <!-- Labels -->
+        <text x="250" y="163" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#38BFA0" letter-spacing="2" opacity="0.65">PV MODULE</text>
+        <text x="167" y="342" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#38BFA0" letter-spacing="1" opacity="0.55">FRAME</text>
+        <text x="155" y="406" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#38BFA0" letter-spacing="1" opacity="0.55">DIFFUSER</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ── -->
+<section class="problem-strip" id="problem">
+  <div class="problem-grid">
+    <div class="reveal">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">Traditional aerators are costing farmers too much</h2>
+      <p style="color:var(--text-dim); font-size:15px; line-height:1.85; margin-top:1rem;">Tilapia need at least <strong style="color:var(--sky);">5 mg/L dissolved oxygen</strong> to feed, grow, and survive. In Philippine ponds without proper aeration, DO often drops below 3 mg/L — causing stress, stunted growth, disease, and mass mortality.</p>
+    </div>
+    <div class="problem-cards reveal">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3 L10 17 M3 10 L17 10" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="8" stroke="#F5A623" stroke-width="1.2" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <h4>High Fuel & Electricity Costs</h4>
+          <p>Diesel and electric aerators drain operating budgets, making small operations financially unsustainable.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 16 L10 4 L16 16 Z" stroke="#F5A623" stroke-width="1.2" fill="none" opacity="0.5"/>
+            <path d="M10 12 L10 8 M10 14 L10 14.5" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Low Dissolved Oxygen</h4>
+          <p>Oxygen depletion stresses fish, slows growth, reduces feeding, and increases disease susceptibility.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="7" width="14" height="9" rx="1.5" stroke="#F5A623" stroke-width="1.2" fill="none" opacity="0.5"/>
+            <path d="M7 7 V5 a3 3 0 0 1 6 0 V7" stroke="#F5A623" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Off-Grid Limitations</h4>
+          <p>Remote fish farms lack reliable grid electricity, making conventional aerators inaccessible or impractical.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="#F5A623" stroke-width="1.2" fill="none" opacity="0.5"/>
+            <path d="M10 6 V10 L13 13" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Costly Maintenance</h4>
+          <p>Diesel engines and electric motors require frequent servicing, spare parts, and technical expertise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCT ── -->
+<section id="product" style="padding: 7rem 5vw;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="reveal">
+      <p class="section-label">The Solution</p>
+      <h2 class="section-title">Five-component system.<br>One elegant answer.</h2>
+    </div>
+    <div class="product-layout">
+      <div class="component-list reveal">
+        <div class="component-item">
+          <span class="comp-num">01</span>
+          <div class="comp-content">
+            <h4>Photovoltaic (PV) Module</h4>
+            <p>Captures solar energy directly from sunlight with no fuel or external power required. Powers the entire unit from dawn to dusk with 100% energy independence.</p>
+          </div>
+        </div>
+        <div class="component-item">
+          <span class="comp-num">02</span>
+          <div class="comp-content">
+            <h4>UV-Resistant Polymer Frame</h4>
+            <p>Engineered for tropical conditions using high-durability polymers that resist UV degradation, corrosion, and mechanical stress — built to outlast the competition.</p>
+          </div>
+        </div>
+        <div class="component-item">
+          <span class="comp-num">03</span>
+          <div class="comp-content">
+            <h4>Buoyant Floater</h4>
+            <p>Keeps the system stable and properly positioned on the pond surface regardless of water level fluctuations. No anchoring infrastructure needed.</p>
+          </div>
+        </div>
+        <div class="component-item">
+          <span class="comp-num">04</span>
+          <div class="comp-content">
+            <h4>Solar-Driven Air Pump</h4>
+            <p>Converts solar-generated electricity into efficient airflow. Quiet operation, minimal moving parts, and significantly lower maintenance than diesel or electric alternatives.</p>
+          </div>
+        </div>
+        <div class="component-item">
+          <span class="comp-num">05</span>
+          <div class="comp-content">
+            <h4>Hose Diffuser</h4>
+            <p>Distributes fine air bubbles evenly across the pond floor, maximizing dissolved oxygen transfer through advanced fluid mechanics and thermodynamic principles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="display:flex; flex-direction:column; gap:2rem;">
+        <div style="background:rgba(14,107,107,0.12); border:1px solid rgba(56,191,160,0.2); border-radius:4px; padding:2rem;">
+          <p class="section-label" style="margin-bottom:0.75rem;">Designed for</p>
+          <h3 style="font-family:'Syne',sans-serif; font-size:20px; font-weight:600; color:var(--white); line-height:1.4;">Ponds up to 0.25 hectares</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:0.75rem; line-height:1.8;">Aeration capacity is adjustable based on pond size. The system installs without specialized tools and requires minimal technical knowledge to operate.</p>
+        </div>
+        <div style="background:rgba(245,166,35,0.07); border:1px solid rgba(245,166,35,0.2); border-radius:4px; padding:2rem;">
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:#F5A623; margin-bottom:0.75rem;">Patentable Design</p>
+          <h3 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:600; color:var(--white); line-height:1.4;">Simple. Original. Scalable.</h3>
+          <p style="font-size:13px; color:var(--text-dim); margin-top:0.75rem; line-height:1.8;">OnlyPonds' flagship design integrates renewable energy with a "cradle-to-cradle" manufacturing philosophy — from rigorous quality production to a dedicated refurbishment and recycling line.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ── -->
+<section id="benefits" class="benefits-section">
+  <div class="benefits-inner">
+    <div class="benefits-header reveal">
+      <p class="section-label">Why OnlyPonds</p>
+      <h2 class="section-title">Built for real operators.<br>Not just brochures.</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">001</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="14" r="8" stroke="#F5A623" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <circle cx="16" cy="14" r="4" fill="#F5A623" opacity="0.7"/>
+            <path d="M16 4 V2 M22 6 L23.5 4.5 M26 14 H28 M22 22 L23.5 23.5 M16 24 V26 M10 22 L8.5 23.5 M6 14 H4 M10 6 L8.5 4.5" stroke="#F5A623" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>Zero Fuel Cost</h3>
+        <p>Runs entirely on solar energy. Eliminate recurring diesel or electricity expenses from day one of operation.</p>
+      </div>
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">002</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 28 C16 28 6 22 6 14 A10 10 0 0 1 26 14 C26 22 16 28 16 28Z" stroke="#38BFA0" stroke-width="1.5" fill="rgba(56,191,160,0.1)" opacity="0.8"/>
+            <circle cx="16" cy="14" r="4" fill="#38BFA0" opacity="0.7"/>
+            <path d="M13 12 Q16 8 19 12" stroke="#38BFA0" stroke-width="1.2" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3>Higher Dissolved Oxygen</h3>
+        <p>Maximizes DO transfer through precision diffusion, improving fish survival rates, feed conversion, and overall yield.</p>
+      </div>
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">003</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="10" width="20" height="14" rx="2" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <path d="M11 10 V8 a5 5 0 0 1 10 0 V10" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <circle cx="16" cy="17" r="3" fill="#38BFA0" opacity="0.7"/>
+          </svg>
+        </div>
+        <h3>Off-Grid Ready</h3>
+        <p>Designed for remote fish farms with no grid access. Operate in full energy independence wherever sunlight reaches.</p>
+      </div>
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">004</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M8 24 L16 8 L24 24" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.5" stroke-linejoin="round"/>
+            <line x1="10" y1="20" x2="22" y2="20" stroke="#38BFA0" stroke-width="1.2" opacity="0.4"/>
+            <circle cx="16" cy="8" r="2.5" fill="#F5A623" opacity="0.8"/>
+          </svg>
+        </div>
+        <h3>Minimal Maintenance</h3>
+        <p>Fewer moving parts than diesel or electric systems. No engine oil changes, fuel filters, or electrical panel servicing required.</p>
+      </div>
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">005</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4 A12 12 0 0 1 28 16" stroke="#38BFA0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <path d="M28 16 A12 12 0 0 1 16 28" stroke="#38BFA0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M16 28 A12 12 0 0 1 4 16" stroke="#38BFA0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+            <path d="M4 16 A12 12 0 0 1 16 4" stroke="#38BFA0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <circle cx="16" cy="16" r="3.5" fill="#38BFA0" opacity="0.7"/>
+            <path d="M16 4 L14 8 L18 8 Z" fill="#38BFA0" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3>Cradle-to-Cradle</h3>
+        <p>Every unit is built for longevity and recyclability. Our refurbishment program keeps materials in use, not landfills.</p>
+      </div>
+      <div class="benefit-cell reveal">
+        <div class="benefit-num">006</div>
+        <div class="benefit-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="10" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <path d="M12 16 L15 19 L20 13" stroke="#38BFA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+          </svg>
+        </div>
+        <h3>Easy Installation</h3>
+        <p>No specialized tools or technical background needed. Deploy within hours. Includes operator training and expert installation guidance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TARGET MARKET ── -->
+<section id="market" class="market-section">
+  <div class="reveal">
+    <p class="section-label">Who It's For</p>
+    <h2 class="section-title">Built for tilapia farmers<br>across the Philippines</h2>
+  </div>
+  <div class="market-grid">
+    <div class="market-card reveal">
+      <div class="market-icon">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <ellipse cx="22" cy="28" rx="16" ry="8" fill="rgba(56,191,160,0.1)" stroke="#38BFA0" stroke-width="1.5" opacity="0.7"/>
+          <g transform="translate(14,26) rotate(-5)">
+            <ellipse cx="0" cy="0" rx="10" ry="4" fill="#3A8A72" opacity="0.8"/>
+            <path d="M-9 0 Q-14 -4 -15 0 Q-14 4 -9 0" fill="#2A6858" opacity="0.7"/>
+            <circle cx="8" cy="-1" r="1.8" fill="#0A1020"/>
+          </g>
+          <g transform="translate(28,30) rotate(8) scale(-1,1)">
+            <ellipse cx="0" cy="0" rx="7" ry="3" fill="#4A9A80" opacity="0.75"/>
+            <path d="M-6 0 Q-10 -3 -11 0 Q-10 3 -6 0" fill="#2A6858" opacity="0.65"/>
+            <circle cx="5.5" cy="-0.8" r="1.3" fill="#0A1020"/>
+          </g>
+          <circle cx="34" cy="14" r="5" fill="rgba(245,166,35,0.2)" stroke="#F5A623" stroke-width="1.2" opacity="0.7"/>
+        </svg>
+      </div>
+      <h3>Small-Scale Tilapia Farms</h3>
+      <p>Individual farmers with earthen ponds up to 0.25 hectares raising tilapia who need affordable, fuel-free aeration to hit the 5 mg/L DO target.</p>
+    </div>
+    <div class="market-card reveal">
+      <div class="market-icon">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="14" stroke="#38BFA0" stroke-width="1.5" fill="rgba(56,191,160,0.06)" opacity="0.7"/>
+          <circle cx="22" cy="18" r="5" stroke="#38BFA0" stroke-width="1.2" fill="none" opacity="0.6"/>
+          <path d="M12 32 Q22 26 32 32" stroke="#38BFA0" stroke-width="1.2" fill="none" opacity="0.5"/>
+          <circle cx="12" cy="22" r="3" fill="rgba(56,191,160,0.3)"/>
+          <circle cx="32" cy="22" r="3" fill="rgba(56,191,160,0.3)"/>
+        </svg>
+      </div>
+      <h3>Aquaculture Cooperatives</h3>
+      <p>Community fish-farming groups in rural barangays sharing pond resources — benefiting from group pricing, installation support, and operator training programs.</p>
+    </div>
+    <div class="market-card reveal">
+      <div class="market-icon">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <path d="M8 34 L8 18 Q22 8 36 18 L36 34" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <rect x="14" y="24" width="16" height="10" rx="1.5" stroke="#38BFA0" stroke-width="1.2" fill="rgba(56,191,160,0.08)" opacity="0.7"/>
+          <circle cx="22" cy="14" r="4" stroke="#F5A623" stroke-width="1.2" fill="rgba(245,166,35,0.15)" opacity="0.8"/>
+          <path d="M8 34 L36 34" stroke="#38BFA0" stroke-width="1.2" opacity="0.3"/>
+        </svg>
+      </div>
+      <h3>Off-Grid Rural Operators</h3>
+      <p>Tilapia farmers in remote areas with no reliable electricity — finally able to access professional-grade dissolved oxygen management without fuel dependency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHILOSOPHY ── -->
+<section class="philosophy-section">
+  <div class="philosophy-inner reveal">
+    <p class="section-label" style="justify-content:center;">Our Mission</p>
+    <p class="philosophy-quote">
+      "Empower pond owners with <span class="highlight">total energy independence</span> and the technical tools necessary to thrive in a modern, <span class="highlight">eco-conscious economy</span>."
+    </p>
+    <p style="color:var(--text-dim); font-size:14px; line-height:1.9; max-width:600px; margin:0 auto 2.5rem;">
+      OnlyPonds operates as a service-driven partner committed to the success of our clients — not just a product manufacturer. Our direct-to-consumer model means personalized support, operator training, and expert installation guidance from people who understand your pond.
+    </p>
+    <div class="cradle-badges">
+      <span class="badge">Solar Integrated</span>
+      <span class="badge">Cradle-to-Cradle</span>
+      <span class="badge">Refurbishment Program</span>
+      <span class="badge">Direct-to-Consumer</span>
+      <span class="badge">Operator Training</span>
+      <span class="badge">Philippine-Made</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── TILAPIA DO SCIENCE ── -->
+<section style="padding: 7rem 5vw; max-width:1200px; margin:0 auto;">
+  <div class="reveal">
+    <p class="section-label">The Science</p>
+    <h2 class="section-title">Why 5 mg/L is the<br>tilapia golden threshold</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-top:3rem; align-items:center;">
+    <div class="reveal">
+      <!-- DO meter visual -->
+      <div style="background:rgba(13,34,64,0.7); border:1px solid rgba(56,191,160,0.2); border-radius:8px; padding:2rem;">
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:1.5rem;">Dissolved Oxygen Level</p>
+        <!-- DO bar chart zones -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Critical -->
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(226,240,238,0.4); min-width:60px;">0–2 mg/L</span>
+            <div style="flex:1; height:28px; background:rgba(220,60,60,0.25); border:1px solid rgba(220,60,60,0.4); border-radius:2px; display:flex; align-items:center; padding:0 10px;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#E26060;">LETHAL — fish die within hours</span>
+            </div>
+          </div>
+          <!-- Stress -->
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(226,240,238,0.4); min-width:60px;">2–4 mg/L</span>
+            <div style="flex:0.7; height:28px; background:rgba(245,166,35,0.2); border:1px solid rgba(245,166,35,0.35); border-radius:2px; display:flex; align-items:center; padding:0 10px;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#F5A623;">STRESS — slow growth, disease</span>
+            </div>
+          </div>
+          <!-- Adequate -->
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(226,240,238,0.4); min-width:60px;">4–5 mg/L</span>
+            <div style="flex:0.85; height:28px; background:rgba(56,191,160,0.12); border:1px solid rgba(56,191,160,0.25); border-radius:2px; display:flex; align-items:center; padding:0 10px;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted);">ADEQUATE — survival only</span>
+            </div>
+          </div>
+          <!-- Optimal -->
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; min-width:60px; color:var(--sky); font-weight:500;">≥ 5 mg/L</span>
+            <div style="flex:1; height:36px; background:rgba(56,191,160,0.22); border:2px solid rgba(56,191,160,0.6); border-radius:2px; display:flex; align-items:center; padding:0 12px; gap:10px;">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#38BFA0" stroke-width="1.2"/><path d="M4 7 L6.5 9.5 L10 5" stroke="#38BFA0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span style="font-family:'Syne',sans-serif; font-size:12px; font-weight:600; color:var(--sky);">OPTIMAL — OnlyPonds target</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-dim); margin-top:1.5rem; line-height:1.8;">At ≥ 5 mg/L, tilapia feed actively, convert feed efficiently, grow faster, and show significantly lower disease susceptibility.</p>
+      </div>
+    </div>
+    <div class="reveal" style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div style="border-left:2px solid var(--sky); padding-left:1.5rem;">
+        <h4 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:600; color:var(--white); margin-bottom:6px;">Reduces Harmful Compounds</h4>
+        <p style="font-size:13px; color:var(--text-dim); line-height:1.8;">Low DO triggers ammonia, nitrite, CO₂, and sulfide buildup — all toxic to tilapia. Proper aeration keeps these compounds at safe levels.</p>
+      </div>
+      <div style="border-left:2px solid var(--sky); padding-left:1.5rem;">
+        <h4 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:600; color:var(--white); margin-bottom:6px;">Eliminates Thermal Stratification</h4>
+        <p style="font-size:13px; color:var(--text-dim); line-height:1.8;">Stagnant ponds develop oxygen-dead bottom layers. The OnlyPonds diffuser breaks stratification, mixing oxygen throughout the water column.</p>
+      </div>
+      <div style="border-left:2px solid var(--sky); padding-left:1.5rem;">
+        <h4 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:600; color:var(--white); margin-bottom:6px;">Maximizes Feed Conversion</h4>
+        <p style="font-size:13px; color:var(--text-dim); line-height:1.8;">Well-oxygenated tilapia eat more, metabolize feed better, and reach harvest weight faster — directly improving the profitability of every feeding cycle.</p>
+      </div>
+      <div style="border-left:2px solid var(--sun); padding-left:1.5rem;">
+        <h4 style="font-family:'Syne',sans-serif; font-size:16px; font-weight:600; color:var(--white); margin-bottom:6px;">Solar-Powered 24/7 Reliability</h4>
+        <p style="font-size:13px; color:var(--text-dim); line-height:1.8;">Unlike grid power that fails during storms or brownouts, the OnlyPonds system operates whenever the sun shines — the exact time DO depletion risk is highest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how" class="how-section">
+  <div class="reveal">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">From sunlight to dissolved oxygen<br>in four simple steps</h2>
+  </div>
+  <div class="steps-row">
+    <div class="step reveal">
+      <p class="step-num">STEP 01</p>
+      <div class="step-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="12" r="6" fill="#F5A623" opacity="0.8"/>
+          <line x1="14" y1="3" x2="14" y2="1" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+          <line x1="20" y1="5.5" x2="21.5" y2="4" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+          <line x1="23" y1="12" x2="25" y2="12" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+          <line x1="8" y1="5.5" x2="6.5" y2="4" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+          <line x1="5" y1="12" x2="3" y2="12" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </div>
+      <h4>Solar Capture</h4>
+      <p>PV module absorbs sunlight and converts it to direct current electricity</p>
+    </div>
+    <div class="step reveal">
+      <p class="step-num">STEP 02</p>
+      <div class="step-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="8" y="10" width="12" height="10" rx="2" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M11 10 V8 a3 3 0 0 1 6 0 V10" stroke="#F5A623" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <circle cx="14" cy="15" r="2.5" fill="#38BFA0" opacity="0.7"/>
+        </svg>
+      </div>
+      <h4>Air Pump</h4>
+      <p>Solar-powered pump converts electricity to continuous pressurized airflow</p>
+    </div>
+    <div class="step reveal">
+      <p class="step-num">STEP 03</p>
+      <div class="step-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 18 Q14 14 24 18" stroke="#38BFA0" stroke-width="1.5" fill="none" opacity="0.6" stroke-dasharray="3 3"/>
+          <circle cx="8" cy="16" r="2.5" fill="rgba(56,191,160,0.4)" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="14" cy="14" r="3" fill="rgba(56,191,160,0.4)" stroke="#38BFA0" stroke-width="0.8"/>
+          <circle cx="20" cy="16" r="2" fill="rgba(56,191,160,0.4)" stroke="#38BFA0" stroke-width="0.8"/>
+          <path d="M14 22 Q14 20 14 18" stroke="#38BFA0" stroke-width="1.2" opacity="0.5"/>
+        </svg>
+      </div>
+      <h4>Diffusion</h4>
+      <p>Hose diffuser releases fine bubbles evenly across the pond floor</p>
+    </div>
+    <div class="step reveal">
+      <p class="step-num">STEP 04</p>
+      <div class="step-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 22 C10 22 6 18 6 14 C6 10 10 6 14 6 C18 6 22 10 22 14 C22 18 18 22 14 22 Z" stroke="#38BFA0" stroke-width="1.2" fill="rgba(56,191,160,0.1)" opacity="0.7"/>
+          <path d="M10 14 L13 17 L18 11" stroke="#38BFA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        </svg>
+      </div>
+      <h4>Oxygenation</h4>
+      <p>Dissolved oxygen rises, thermal stratification reduces, aquatic health improves</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label reveal">Get in Touch</p>
+      <h2 class="section-title reveal">Ready to go solar<br>on your pond?</h2>
+      <p class="reveal" style="color:var(--text-dim); font-size:15px; line-height:1.9; margin-bottom:2rem;">Whether you're a single fish farmer or managing a cooperative, we're here to help you find the right setup. Reach out for a quote, a site assessment, or just a conversation.</p>
+      <div class="contact-details reveal">
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="1" y="3" width="14" height="10" rx="2" stroke="#38BFA0" stroke-width="1.2" fill="none"/>
+              <path d="M1 5 L8 9 L15 5" stroke="#38BFA0" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="contact-row-text">
+            <span>Email</span>
+            <a href="mailto:onlypondsio@gmail.com">onlypondsio@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 2 C3 2 2 3 2 5 C2 10 6 14 11 14 C13 14 14 13 14 13 L12 10 L10 11 C10 11 8 10 7 9 C6 8 5 6 5 6 L6 4 Z" stroke="#38BFA0" stroke-width="1.2" fill="none"/>
+            </svg>
+          </div>
+          <div class="contact-row-text">
+            <span>Phone / Viber / WhatsApp</span>
+            <a href="tel:+639369261481">+63 936 926 1481</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="7" r="3" stroke="#38BFA0" stroke-width="1.2" fill="none"/>
+              <path d="M8 14 C8 14 3 10 3 7 A5 5 0 0 1 13 7 C13 10 8 14 8 14 Z" stroke="#38BFA0" stroke-width="1.2" fill="none"/>
+            </svg>
+          </div>
+          <div class="contact-row-text">
+            <span>Location</span>
+            <p>Philippines — Serving Nationwide</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone / Viber</label>
+        <input type="tel" placeholder="+63 9XX XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label>I am a...</label>
+        <select>
+          <option value="">Select your situation</option>
+          <option>Individual Fish Farmer</option>
+          <option>Aquaculture Cooperative</option>
+          <option>Off-Grid Rural Operator</option>
+          <option>LGU / Government Project</option>
+          <option>Reseller / Distributor</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your pond size, current aeration setup, and what you're looking for..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Inquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <a href="#" class="nav-logo" style="text-decoration:none;">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" stroke="#38BFA0" stroke-width="1.2" opacity="0.4"/>
+        <ellipse cx="18" cy="24" rx="12" ry="4" fill="none" stroke="#38BFA0" stroke-width="1.2" opacity="0.6"/>
+        <circle cx="18" cy="11" r="4" fill="#F5A623" opacity="0.9"/>
+        <rect x="11" y="19" width="14" height="5" rx="2.5" fill="#0E6B6B" opacity="0.8"/>
+        <rect x="15" y="14" width="6" height="6" rx="1" fill="#1A9B8A" opacity="0.7"/>
+      </svg>
+      <span class="logo-text">Only<span>Ponds</span></span>
+    </a>
+    <ul class="footer-nav">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 OnlyPonds. All rights reserved.</span>
+    <span class="footer-tag">Solar-Powered Aquaculture · Philippines</span>
+    <span>onlypondsio@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger children
+document.querySelectorAll('.problem-cards, .component-list, .benefits-grid, .market-grid, .steps-row').forEach(parent => {
+  [...parent.children].forEach((child, i) => {
+    child.style.transitionDelay = (i * 0.1) + 's';
+  });
+});
+
+// Form submit
+function handleSubmit() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#1A9B8A';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Inquiry →';
+    btn.style.background = '';
+    btn.disabled = false;
+  }, 3000);
+}
+
+// Floating bubbles on hero
+const hero = document.querySelector('.hero');
+for (let i = 0; i < 8; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 14 + 6;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${50 + Math.random() * 40}%;
+    bottom:${Math.random() * 200 + 300}px;
+    animation-duration:${Math.random() * 8 + 6}s;
+    animation-delay:${Math.random() * 6}s;
+  `;
+  hero.appendChild(b);
+}
+</script>
+</body>
+</html>
